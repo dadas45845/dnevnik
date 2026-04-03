@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#f8f9fa">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Дневник">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <title>Школьный Дневник</title>
+</head>
+<body>
+
+  <!-- ===== LOGIN SCREEN ===== -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-logo">
+      <span class="material-symbols-rounded">school</span>
+    </div>
+    <h1 class="login-title">Школьный Дневник</h1>
+    <p class="login-subtitle">Войдите с помощью токена для доступа</p>
+    <form class="login-form" id="loginForm">
+      <div class="md-field">
+        <input type="text" id="tokenInput" placeholder=" " autocomplete="off" required>
+        <label for="tokenInput">Токен доступа</label>
+      </div>
+      <div class="login-error" id="loginError"></div>
+      <button type="submit" class="md-btn md-btn-filled">
+        <span class="material-symbols-rounded" style="font-size:20px">login</span>
+        Войти
+      </button>
+    </form>
+  </div>
+
+  <!-- ===== TOP BAR ===== -->
+  <header class="top-bar" id="topBar" style="display:none">
+    <span class="top-bar-title" id="pageTitle">Главная</span>
+    <div class="top-bar-avatar" id="avatarBtn">АИ</div>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="app-content" id="appContent">
+
+    <!-- Home / Overview -->
+    <div class="page active" id="pageHome">
+      <div class="overview-header">
+        <div class="overview-greeting" id="greetingText">Добрый день!</div>
+        <div class="overview-date" id="todayDate"></div>
+      </div>
+
+      <div class="next-lesson-card" id="nextLessonCard">
+        <div class="next-lesson-label">Следующий урок</div>
+        <div class="next-lesson-name" id="nextLessonName">Математика</div>
+        <div class="next-lesson-info" id="nextLessonInfo">08:30 — каб. 215, Иванова М.П.</div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-value" id="statAvg">4.6</div>
+          <div class="stat-label">Средний балл</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statLessons">6</div>
+          <div class="stat-label">Уроков сегодня</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statGrades">28</div>
+          <div class="stat-label">Оценок</div>
+        </div>
+      </div>
+
+      <div class="section-title">Сегодня</div>
+      <div class="card" id="todayScheduleCard">
+        <div id="todayLessons"></div>
+      </div>
+    </div>
+
+    <!-- Schedule -->
+    <div class="page" id="pageSchedule">
+      <div class="day-tabs" id="dayTabs"></div>
+      <div class="card" id="scheduleCard">
+        <div id="scheduleLessons"></div>
+      </div>
+    </div>
+
+    <!-- Grades -->
+    <div class="page" id="pageGrades">
+      <div class="section-title">Оценки по предметам</div>
+      <div class="card" id="gradesCard">
+        <div id="gradesList"></div>
+      </div>
+    </div>
+
+    <!-- Subjects -->
+    <div class="page" id="pageSubjects">
+      <div class="section-title">Мои предметы</div>
+      <div class="card" id="subjectsCard">
+        <div id="subjectsList"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== BOTTOM NAV ===== -->
+  <nav class="bottom-nav" id="bottomNav" style="display:none">
+    <div class="nav-item active" data-page="pageHome" data-title="Главная">
+      <div class="nav-icon"><span class="material-symbols-rounded">home</span></div>
+      <span class="nav-label">Главная</span>
+    </div>
+    <div class="nav-item" data-page="pageSchedule" data-title="Расписание">
+      <div class="nav-icon"><span class="material-symbols-rounded">calendar_today</span></div>
+      <span class="nav-label">Расписание</span>
+    </div>
+    <div class="nav-item" data-page="pageGrades" data-title="Оценки">
+      <div class="nav-icon"><span class="material-symbols-rounded">grade</span></div>
+      <span class="nav-label">Оценки</span>
+    </div>
+    <div class="nav-item" data-page="pageSubjects" data-title="Предметы">
+      <div class="nav-icon"><span class="material-symbols-rounded">menu_book</span></div>
+      <span class="nav-label">Предметы</span>
+    </div>
+  </nav>
+
+  <!-- ===== PROFILE SHEET ===== -->
+  <div class="overlay" id="overlay"></div>
+  <div class="bottom-sheet" id="profileSheet">
+    <div class="sheet-handle"></div>
+    <div class="profile-header">
+      <div class="profile-avatar" id="profileAvatar">АИ</div>
+      <div>
+        <div class="profile-name" id="profileName">Александр Иванов</div>
+        <div class="profile-class" id="profileClass">9 «Б» класс</div>
+      </div>
+    </div>
+    <button class="sheet-action" id="btnRefresh">
+      <div class="action-icon"><span class="material-symbols-rounded">refresh</span></div>
+      Обновить данные
+    </button>
+    <button class="sheet-action danger" id="btnLogout">
+      <div class="action-icon"><span class="material-symbols-rounded">logout</span></div>
+      Выйти
+    </button>
+  </div>
+
+  <!-- ===== REFRESH INDICATOR ===== -->
+  <div class="refresh-indicator" id="refreshIndicator">
+    <span class="material-symbols-rounded refresh-icon">refresh</span>
+  </div>
+
+  <!-- ===== SNACKBAR ===== -->
+  <div class="snackbar" id="snackbar"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
